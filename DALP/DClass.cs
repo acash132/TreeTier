@@ -6,27 +6,39 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+using System.Data;
+
+
 namespace TreeTier_Arc
 {
     public class DClass
     {
+        string connString = "Server=DESKTOP-B1PDELG;Initial Catalog=UsersDB;Trusted_Connection=true";
+
         public int InsertData(string username, string password)
         {
-            // Implement the logic to insert data into the database
-            // Return 1 for success, 0 for failure
-            int i = 0;
-            
-           SqlConnection con = new SqlConnection("Server=DESKTOP-B1PDELG;Initial Catalog=UsersDB;Trusted_Connection=true");
-            con.Open();
-            SqlCommand cmd = new SqlCommand("INSERT INTO UsersData1 (Username, Password) VALUES (@Username, @Password)", con);
-                        cmd.Parameters.AddWithValue("@Username", username);
-                                    cmd.Parameters.AddWithValue("@Password", password);
-            
-             cmd.ExecuteNonQuery();
-            con.Close();
+            using (SqlConnection con = new SqlConnection(connString))
+            {
+                string query = "INSERT INTO UsersData1 (Username, Password) VALUES (@Username, @Password)";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@Username", username);
+                cmd.Parameters.AddWithValue("@Password", password);
 
+                con.Open();
+                return cmd.ExecuteNonQuery();
+            }
+        }
 
-            return i; // Placeholder return value
+        public DataTable GetUsers()
+        {
+            using (SqlConnection con = new SqlConnection(connString))
+            {
+                string query = "SELECT Username, Password FROM UsersData1";
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
         }
     }
 }

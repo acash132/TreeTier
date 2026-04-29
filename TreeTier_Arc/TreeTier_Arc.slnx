@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="../BLLP/BLLP.csproj" />
+  <Project Path="../DALP/DALP.csproj" />
   <Project Path="TreeTier_Arc.csproj" />
 </Solution>
